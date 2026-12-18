@@ -153,28 +153,28 @@ final hardening). See [`docs/stages/`](docs/stages) for the per-stage specificat
 - **Local-first inference via Ollama**: Keeps the default dev/test path deterministic and free of
   cloud API keys; cold model loads on first request can trigger 503 under tight `RETRY_TIMEOUT_MS`
   defaults (see [Local Ollama cold start](#local-ollama-and-worker-provider-cold-start)).
-- **Supply-chain & CI hardening**: GitHub Actions use SHA-pinned actions, `pnpm install
-  --frozen-lockfile --ignore-scripts`, Trivy container scanning, and SonarQube Quality Gates to
-  catch vulnerabilities (such as base-image CVEs) before release.
+- **Supply-chain & CI hardening**: GitHub Actions use SHA-pinned actions,
+  `pnpm install --frozen-lockfile --ignore-scripts`, Trivy container scanning, and SonarQube Quality
+  Gates to catch vulnerabilities (such as base-image CVEs) before release.
 
 ---
 
 ## Tech stack
 
-| Layer            | Technology                                                  |
-| ---------------- | ----------------------------------------------------------- |
-| Language         | TypeScript (strict mode)                                    |
-| Runtime          | Node.js 24 LTS (`>=24.0.0 <25.0.0`)                         |
-| Package manager  | pnpm 9 (`pnpm@9.15.4`)                                      |
-| HTTP framework   | Fastify 5                                                   |
-| Queue + cache    | Redis 7 + BullMQ                                            |
-| Database         | PostgreSQL 16                                               |
-| Validation       | Zod                                                         |
-| Logging          | Pino (structured JSON)                                      |
-| Metrics          | `prom-client` (Prometheus)                                  |
-| LLM provider     | Ollama (local-first)                                        |
-| Testing          | Vitest (unit/contract/integration/e2e), Stryker (mutation)  |
-| Containerization | Docker + Docker Compose                                     |
+| Layer            | Technology                                                 |
+| ---------------- | ---------------------------------------------------------- |
+| Language         | TypeScript (strict mode)                                   |
+| Runtime          | Node.js 24 LTS (`>=24.0.0 <25.0.0`)                        |
+| Package manager  | pnpm 9 (`pnpm@9.15.4`)                                     |
+| HTTP framework   | Fastify 5                                                  |
+| Queue + cache    | Redis 7 + BullMQ                                           |
+| Database         | PostgreSQL 16                                              |
+| Validation       | Zod                                                        |
+| Logging          | Pino (structured JSON)                                     |
+| Metrics          | `prom-client` (Prometheus)                                 |
+| LLM provider     | Ollama (local-first)                                       |
+| Testing          | Vitest (unit/contract/integration/e2e), Stryker (mutation) |
+| Containerization | Docker + Docker Compose                                    |
 
 > Versions reflect `package.json`, `AGENTS.md`, `DOCUMENTATION.md`, and `docker-compose.yml`. Note
 > the runtime targets **Node.js 24**.
@@ -321,7 +321,7 @@ What the suites cover (see `tests/`):
 - **e2e**: frontend critical journey, sustained load.
 - **regression**: performance baselines, load-profile execution, frontend performance/accessibility
   budgets, stage-10 hardening.
-- **smoke**: gateway <-> orchestrator path.
+- **smoke**: gateway ↔ orchestrator path.
 - **security**: authorization / DAST smoke.
 
 #### Smoke and security (live stack)
@@ -380,8 +380,8 @@ Every delivery must pass (CI blocks if any fail):
 - **Security**: no critical/high vulnerabilities
 - **Smoke test** for changed functionality
 
-When validating against a **running** Compose stack, `pnpm run test:smoke` and `pnpm run
-test:security` need `JWT_SECRET` from `.env` (see
+When validating against a **running** Compose stack, `pnpm run test:smoke` and
+`pnpm run test:security` need `JWT_SECRET` from `.env` (see
 [Smoke and security (live stack)](#smoke-and-security-live-stack)); otherwise those suites skip.
 
 Run the checks locally:
@@ -400,9 +400,9 @@ Use `pnpm run lint:fix` and `pnpm run format` to auto-fix issues.
 
 ### Commits and branches
 
-- **Conventional Commits**: `type(scope): message` (e.g. `feat(orchestrator): add routing
-  fallback`). Scope should reference a stage or module (`stage-04`, `contracts`, `orchestrator`,
-  ...). Commit messages are linted via `pnpm run commitlint`.
+- **Conventional Commits**: `type(scope): message` (e.g.
+  `feat(orchestrator): add routing fallback`). Scope should reference a stage or module (`stage-04`,
+  `contracts`, `orchestrator`, ...). Commit messages are linted via `pnpm run commitlint`.
 - **Branching**: `feature/<stage-id>/<task-id>-<slug>` for implementation work; `main` is releasable
   only.
 - **Pull requests**: reference the relevant stage and acceptance-criteria IDs, include test
